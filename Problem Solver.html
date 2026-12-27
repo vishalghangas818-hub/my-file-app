@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem Solver</title>
+<meta name="claude:search" content="A practice quiz app for Math, English and Hindi with easy, medium and hard levels. No login is needed. Users answer questions, see the correct answer after a mistake and track progress.">
+<link id="logo" rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236d28d9%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23db2777%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f97316%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%3Cg%20stroke%3D%22%23fde047%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%3E%0A%3Cpath%20d%3D%22M256%2048v34M112%20106l25%2025M400%20106l-25%2025M62%20232h35M450%20232h-35%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M256%20112c-73%200-128%2055-128%20124%200%2043%2020%2070%2043%2094%2015%2016%2022%2029%2024%2048h122c2-19%209-32%2024-48%2023-24%2043-51%2043-94%200-69-55-124-128-124z%22%2F%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2316a34a%22%20stroke-width%3D%2236%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M194%20240l44%2044%2084-88%22%2F%3E%0A%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%22198%22%20y%3D%22394%22%20width%3D%22116%22%20height%3D%2226%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%22214%22%20y%3D%22434%22%20width%3D%2284%22%20height%3D%2226%22%20rx%3D%2213%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--text:#1b1d2e;--muted:#666b85;--line:#e1e3ef;--main:#4f46e5;--on:#fff;--good:#0f7a4a;--goodbg:#e3f6ec;--bad:#b4232f;--badbg:#fdeaec}
+@media (prefers-color-scheme:dark){:root{--bg:#10111a;--card:#1a1c2a;--text:#edeefa;--muted:#a2a6c2;--line:#303348;--main:#8b85ff;--on:#10111a;--good:#6fdca7;--goodbg:#10301f;--bad:#ff9aa3;--badbg:#3b171c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Noto Sans","Noto Sans Devanagari",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 10px}
+p{margin:0 0 12px}.muted{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:12px}
+input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:11px 14px}
+button.primary{background:var(--main);border-color:var(--main);color:var(--on);width:100%}
+button.link{border:0;background:none;color:var(--main);padding:8px 4px}
+button:disabled{cursor:default;opacity:.75}
+button:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:1.3rem}
+.levels button{text-transform:capitalize;line-height:1.3}
+.levels small{display:block;font-weight:400;color:var(--muted)}
+.wide{width:100%;margin-top:8px}
+.question{font-size:1.25rem;font-weight:600;white-space:pre-wrap}
+.option{display:block;width:100%;text-align:left;margin-bottom:8px}
+.option.right{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.option.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.option.picked{border-color:var(--main)}
+.result{border-radius:12px;padding:14px;margin:12px 0}
+.result.right{background:var(--goodbg);color:var(--good)}.result.wrong{background:var(--badbg);color:var(--bad)}
+.error{color:var(--bad);min-height:1.5em;margin:8px 0 0}
+progress{width:100%;height:8px;accent-color:var(--main)}
+
+/* Colourful theme */
+body{background:linear-gradient(160deg,#ffe3f1,#e4e9ff 45%,#ddf8ee) fixed}
+.hero{background:linear-gradient(135deg,#6d28d9,#be185d 60%,#c2410c);color:#fff;border-radius:22px;padding:18px;margin-bottom:16px}
+.hero progress{accent-color:#fde047;margin-bottom:12px}
+.hero .stats{grid-template-columns:repeat(4,1fr);margin:0;gap:6px}
+.hero .stats div{background:rgba(0,0,0,.22);border:0;color:#fff;padding:8px 2px}
+.hero .stats b{font-size:1rem;white-space:nowrap}.hero .stats span{font-size:.75rem}
+.card{box-shadow:0 8px 22px rgba(60,40,130,.12)}
+.subject{border-top:7px solid var(--accent)}
+.math{--accent:#2563eb}.english{--accent:#be185d}.hindi{--accent:#c2410c}
+.subject h2{color:var(--accent)}
+.subject button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.levels button.easy{background:#dcfce7}.levels button.medium{background:#fef3c7}.levels button.hard{background:#ffe4e6}
+.levels button,.levels small{color:#1b1d2e}
+button:active:not(:disabled){transform:scale(.97)}
+.finish{text-align:center}.stars{font-size:3rem;margin:0}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti span{position:absolute;top:-40px;font-size:24px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-color-scheme:dark){
+body{background:linear-gradient(160deg,#2a1030,#141a3a 50%,#0c2a24) fixed}
+.math{--accent:#3b6fe0}.english{--accent:#cc3377}.hindi{--accent:#c2531a}
+.subject h2{color:var(--text)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}button:active:not(:disabled){transform:none}}
+.credit{max-width:560px;margin:0 auto;padding:8px 16px 0;text-align:center;font-size:.75rem;font-weight:600;letter-spacing:.05em}
+main{padding-top:8px}
+.test{border-top:7px solid #7c3aed}
+.clock{text-align:center;font-size:1.4rem;font-weight:700;margin:8px 0}
+.clock.low{color:var(--bad)}
+.sound{display:block;margin:0 auto 6px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 2px #fff}
+
+/* Balloon game */
+.game{border-top:7px solid #db2777}
+.sky{display:grid;grid-template-columns:1fr 1fr;gap:34px 14px;padding:12px 4px 30px;background:linear-gradient(#bae6fd,#e0f2fe);border-radius:20px;margin-bottom:8px}
+.balloon{position:relative;min-height:128px;border:0;border-radius:50% 50% 48% 48%;color:#fff;font-size:1.05rem;overflow-wrap:anywhere;animation:bob 2.4s ease-in-out infinite alternate}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;height:24px;border-left:2px solid #475569}
+.b0{background:#be123c}.b1{background:#1d4ed8;animation-delay:-.7s}.b2{background:#15803d;animation-delay:-1.4s}.b3{background:#7e22ce;animation-delay:-2.1s}
+.balloon:disabled{opacity:.45;animation-play-state:paused}
+.balloon.right{opacity:1;outline:5px solid #facc15}
+.balloon.wrong{background:#475569;opacity:1}
+.balloon.pop{animation:pop .45s forwards}
+.balloon.pop.right{outline:0}
+@keyframes bob{to{transform:translateY(12px)}}
+@keyframes pop{40%{transform:scale(1.3)}to{transform:scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.balloon.pop{opacity:0}}
+
+/* Class page */
+.center{text-align:center}.center .brand{justify-content:center}
+.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.classes button{font-size:1.15rem;padding:16px 4px;border-bottom:5px solid #7c3aed}
+.classes small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.classes button.last{outline:3px solid #db2777}
+.classchip{background:#fff;color:#4c1d95;border:0;padding:6px 14px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<p class="credit">Vishal Ghangas</p>
+<main id="app">Loading…</main>
+<script>
+// SAMPLE DATA. Add your own lines here.
+// Format: [level, question, correct answer, [3 wrong options] or null (= user types it), explanation]
+(function () {
+  const bank = {
+    math: [
+      ['easy','What is 27 + 48?','75',null,'7 + 8 = 15, write 5 carry 1; 2 + 4 + 1 = 7.'],
+      ['easy','What is 9 × 7?','63',null,'9 × 7 = 63.'],
+      ['easy','What is 100 − 36?','64',['74','66','54'],'100 − 36 = 64.'],
+      ['easy','What is 144 ÷ 12?','12',null,'12 × 12 = 144.'],
+      ['easy','Which number is even?','48',['35','27','91'],'48 is divisible by 2.'],
+      ['medium','What is 25% of 240?','60',null,'25% is one quarter: 240 ÷ 4 = 60.'],
+      ['medium','Solve: 3x + 5 = 26. x = ?','7',null,'3x = 21, so x = 7.'],
+      ['medium','Area of a rectangle 12 cm by 8 cm (in cm²)?','96',null,'Area = length × width = 12 × 8.'],
+      ['medium','What is 3/4 + 1/8?','7/8',['4/12','1/2','5/8'],'3/4 = 6/8, and 6/8 + 1/8 = 7/8.'],
+      ['medium','LCM of 6 and 8?','24',['48','14','2'],'24 is the smallest number divisible by both.'],
+      ['hard','Solve x² − 5x + 6 = 0. What is the larger root?','3',null,'(x − 2)(x − 3) = 0, so x = 2 or 3.'],
+      ['hard','Simple interest on ₹5000 at 8% a year for 3 years (in ₹)?','1200',null,'SI = P×R×T/100 = 5000×8×3/100.'],
+      ['hard','A train goes 180 km in 2.5 hours. Speed in km/h?','72',null,'180 ÷ 2.5 = 72.'],
+      ['hard','Hypotenuse of a right triangle with sides 9 and 12?','15',null,'√(81 + 144) = √225 = 15.'],
+      ['hard','Probability of getting a sum of 7 with two dice?','1/6',['1/12','7/36','1/7'],'6 of the 36 outcomes give 7.']
+    ],
+    english: [
+      ['easy','Choose the plural of "child".','children',['childs','childes','childrens'],'"Child" has an irregular plural.'],
+      ['easy','What is the opposite of "hot"?','cold',['warm','heat','dry'],'Cold is the antonym of hot.'],
+      ['easy','Fill in: She ___ a teacher.','is',['are','am','be'],'A singular third-person subject takes "is".'],
+      ['easy','Which word is a noun?','book',['quickly','run','beautiful'],'A noun names a person, place or thing.'],
+      ['easy','Fill in: I saw ___ elephant.','an',['a','some','many'],'Use "an" before a vowel sound.'],
+      ['medium','Past tense of "go"?','went',['goed','gone','going'],'go, went, gone.'],
+      ['medium','Synonym of "happy"?','joyful',['angry','tired','gloomy'],'Joyful means very happy.'],
+      ['medium','Fill in: He has lived here ___ 2015.','since',['for','from','at'],'"Since" marks a starting point; "for" marks a duration.'],
+      ['medium','Which spelling is correct?','necessary',['neccessary','necesary','neccesary'],'One c, two s.'],
+      ['medium','Which word is an adverb? "She sang sweetly."','sweetly',['She','sang','none'],'It describes how she sang.'],
+      ['hard','Passive voice of "Ravi wrote a letter."','A letter was written by Ravi.',['A letter is written by Ravi.','A letter has written Ravi.','Ravi was written a letter.'],'Simple past passive: was/were + past participle.'],
+      ['hard','Fill in: If I ___ rich, I would travel.','were',['am','will be','have been'],'The unreal conditional uses "were".'],
+      ['hard','Meaning of the idiom "once in a blue moon"?','very rarely',['every night','once a month','very happily'],'It means something that hardly ever happens.'],
+      ['hard','Indirect speech: He said, "I am busy."','He said that he was busy.',['He said that I am busy.','He says he is busy.','He said that he will be busy.'],'Present tense shifts to past in reported speech.'],
+      ['hard','Synonym of "meticulous"?','careful',['careless','quick','noisy'],'Meticulous means very careful about details.']
+    ],
+    hindi: [
+      ['easy','"जल" का पर्यायवाची शब्द क्या है?','पानी',['आग','हवा','धरती'],'जल, पानी और नीर समान अर्थ वाले शब्द हैं।'],
+      ['easy','"दिन" का विलोम शब्द क्या है?','रात',['सुबह','शाम','दोपहर'],'दिन का उलटा रात होता है।'],
+      ['easy','"लड़का" का स्त्रीलिंग क्या है?','लड़की',['लड़के','लड़कों','लड़कपन'],'लड़का (पुल्लिंग), लड़की (स्त्रीलिंग)।'],
+      ['easy','"किताब" का बहुवचन क्या है?','किताबें',['किताब','किताबी','किताबघर'],'एक किताब, अनेक किताबें।'],
+      ['easy','हिंदी किस लिपि में लिखी जाती है?','देवनागरी',['रोमन','गुरुमुखी','फ़ारसी'],'हिंदी की लिपि देवनागरी है।'],
+      ['medium','"राम खाना खाता है।" इसमें क्रिया कौन-सी है?','खाता है',['राम','खाना','इनमें से कोई नहीं'],'जिस शब्द से काम का होना पता चले, वह क्रिया है।'],
+      ['medium','"आँखों का तारा" मुहावरे का अर्थ?','बहुत प्यारा',['बहुत दूर','आँख का रोग','रात का समय'],'इसका अर्थ है अत्यंत प्रिय व्यक्ति।'],
+      ['medium','संज्ञा के स्थान पर आने वाले शब्द को क्या कहते हैं?','सर्वनाम',['विशेषण','क्रिया','अव्यय'],'जैसे: मैं, तुम, वह।'],
+      ['medium','"सुंदर फूल" में विशेषण कौन-सा है?','सुंदर',['फूल','दोनों','कोई नहीं'],'विशेषण संज्ञा की विशेषता बताता है।'],
+      ['medium','शुद्ध शब्द चुनिए।','आशीर्वाद',['आर्शीवाद','आशिर्वाद','आर्शिवाद'],'सही वर्तनी "आशीर्वाद" है।'],
+      ['hard','"विद्यालय" का सही संधि-विच्छेद?','विद्या + आलय',['विद्य + आलय','विद्या + लय','विद् + यालय'],'आ + आ = आ (दीर्घ संधि)।'],
+      ['hard','"नीलकंठ" में कौन-सा समास है (शिव के अर्थ में)?','बहुव्रीहि',['द्वंद्व','द्विगु','अव्ययीभाव'],'नीला है कंठ जिसका, अर्थात शिव।'],
+      ['hard','"चरण कमल बंदौ हरिराई" में कौन-सा अलंकार है?','रूपक',['उपमा','यमक','अनुप्रास'],'चरणों को ही कमल कहा गया है।'],
+      ['hard','"जो देखा न जा सके" के लिए एक शब्द?','अदृश्य',['दृश्य','दर्शनीय','दूरदर्शी'],'अदृश्य = जो दिखाई न दे।'],
+      ['hard','"महोत्सव" में कौन-सी संधि है?','गुण संधि',['दीर्घ संधि','वृद्धि संधि','यण संधि'],'महा + उत्सव: आ + उ = ओ।']
+    ]
+  };
+  const list = [];
+  for (const subject in bank) {
+    bank[subject].forEach(([level, text, answer, wrong, explain], i) =>
+      list.push({ id: subject + '-' + (i + 1), subject, level, text, answer,
+        options: wrong ? [answer, ...wrong] : null, explain }));
+  }
+  // WORD LISTS: each "word=answer" pair becomes one new question. Add pairs to get more questions.
+  const words = {
+    english: {
+      easy: {
+        opposite: ['What is the opposite of "%"?', 'big=small,up=down,fast=slow,day=night,open=close,happy=sad,new=old,rich=poor,early=late,full=empty,clean=dirty,strong=weak,high=low,hard=soft,wet=dry,long=short,light=heavy,first=last,near=far,right=wrong,buy=sell,push=pull,come=go,give=take,black=white,love=hate,true=false,thick=thin,young=elderly,inside=outside,sweet=bitter,win=lose,arrive=depart,friend=enemy'],
+        plural: ['Choose the plural of "%".', 'man=men,woman=women,tooth=teeth,foot=feet,mouse=mice,box=boxes,baby=babies,leaf=leaves,knife=knives,city=cities,bus=buses,goose=geese,wolf=wolves,potato=potatoes,story=stories,wife=wives,life=lives,tomato=tomatoes,half=halves,thief=thieves,lady=ladies,class=classes,dish=dishes,watch=watches,fish=fish']
+      },
+      medium: {
+        past: ['Past tense of "%"?', 'eat=ate,see=saw,take=took,write=wrote,run=ran,buy=bought,bring=brought,catch=caught,teach=taught,think=thought,swim=swam,sing=sang,drink=drank,break=broke,choose=chose,speak=spoke,drive=drove,fly=flew,know=knew,grow=grew,give=gave,find=found,sell=sold,sleep=slept,leave=left,build=built,begin=began,fall=fell,wear=wore,steal=stole,stand=stood,keep=kept,feel=felt,meet=met,send=sent,spend=spent,win=won,draw=drew,throw=threw,ride=rode'],
+        synonym: ['Synonym of "%"?', 'big=large,quick=rapid,begin=start,smart=clever,angry=furious,brave=courageous,silent=quiet,rich=wealthy,end=finish,help=assist,tired=exhausted,easy=simple,scared=afraid,strange=odd,shut=close,gift=present,correct=accurate,tiny=minute,choose=select,buy=purchase,sad=unhappy,old=ancient,wrong=incorrect,hard=difficult,neat=tidy']
+      },
+      hard: {
+        synonym: ['Synonym of "%"?', 'abundant=plentiful,candid=frank,diligent=hardworking,obsolete=outdated,lucid=clear,frugal=thrifty,arduous=difficult,benevolent=kind,concise=brief,gregarious=sociable,inevitable=unavoidable,novice=beginner,tranquil=peaceful,vivid=bright,hostile=unfriendly,reluctant=unwilling,genuine=authentic,futile=useless,adversity=hardship,eloquent=articulate,ambiguous=unclear,astute=shrewd,brisk=lively,coerce=force,deceive=mislead,elated=overjoyed,feeble=weak,hinder=obstruct,immense=huge,lethargic=sluggish,mitigate=lessen,obstinate=stubborn,prudent=cautious,scarce=rare,zeal=enthusiasm'],
+        idiom: ['Meaning of the idiom "%"?', 'a piece of cake=something very easy,break the ice=start a friendly conversation,hit the books=study hard,under the weather=feeling ill,spill the beans=reveal a secret,cost an arm and a leg=be very expensive,burn the midnight oil=work late into the night,let the cat out of the bag=disclose something by mistake,bite the bullet=face something unpleasant bravely,call it a day=stop working,on cloud nine=extremely happy,a blessing in disguise=good thing that first seemed bad,beat around the bush=avoid the main point,see eye to eye=agree fully,pull someone\'s leg=tease someone,hit the sack=go to bed,the ball is in your court=it is your turn to decide,cut corners=do something cheaply or carelessly,get cold feet=become nervous and hesitate,in hot water=in trouble,keep an eye on=watch carefully,miss the boat=lose an opportunity,pull yourself together=calm down and regain control,add fuel to the fire=make a bad situation worse,at the eleventh hour=at the last moment']
+      }
+    },
+    hindi: {
+      easy: {
+        विलोम: ['"%" का विलोम शब्द क्या है?', 'अच्छा=बुरा,सुख=दुख,ऊपर=नीचे,आगे=पीछे,अंदर=बाहर,बड़ा=छोटा,गरम=ठंडा,नया=पुराना,हँसना=रोना,आना=जाना,सच=झूठ,मीठा=कड़वा,अमीर=गरीब,दूर=पास,लाभ=हानि,जीत=हार,प्रेम=घृणा,मित्र=शत्रु,जीवन=मृत्यु,आकाश=पाताल,अंधेरा=उजाला,कठिन=सरल,आदि=अंत,स्वर्ग=नरक,आशा=निराशा,गुण=दोष,उदय=अस्त,आदर=अनादर,न्याय=अन्याय,देव=दानव,सुबह=शाम,कोमल=कठोर,स्वतंत्र=परतंत्र,उन्नति=अवनति,धर्म=अधर्म,शांति=अशांति,हार=जीत'],
+        पर्याय: ['"%" का पर्यायवाची शब्द क्या है?', 'सूर्य=रवि,चंद्रमा=शशि,आग=अनल,हवा=पवन,धरती=पृथ्वी,आकाश=गगन,फूल=पुष्प,पेड़=वृक्ष,घर=गृह,राजा=नृप,आँख=नेत्र,हाथी=गज,घोड़ा=अश्व,नदी=सरिता,कमल=पंकज,पर्वत=गिरि,समुद्र=सागर,बादल=मेघ,रात=निशा,जंगल=वन,कपड़ा=वस्त्र,सोना=कनक,साँप=सर्प,पक्षी=खग,माता=जननी,शरीर=तन,दूध=क्षीर']
+      },
+      medium: {
+        बहुवचन: ['"%" का बहुवचन क्या है?', 'लड़का=लड़के,बच्चा=बच्चे,कमरा=कमरे,घोड़ा=घोड़े,कुर्सी=कुर्सियाँ,नदी=नदियाँ,लड़की=लड़कियाँ,रोटी=रोटियाँ,माला=मालाएँ,कथा=कथाएँ,गाय=गायें,रात=रातें,आँख=आँखें,वस्तु=वस्तुएँ,चिड़िया=चिड़ियाँ,गुड़िया=गुड़ियाँ,पंखा=पंखे,दरवाज़ा=दरवाज़े,तितली=तितलियाँ,कहानी=कहानियाँ,बहन=बहनें,दीवार=दीवारें,सड़क=सड़कें'],
+        स्त्रीलिंग: ['"%" का स्त्रीलिंग क्या है?', 'राजा=रानी,शेर=शेरनी,मोर=मोरनी,धोबी=धोबिन,अध्यापक=अध्यापिका,लेखक=लेखिका,नायक=नायिका,सेठ=सेठानी,नौकर=नौकरानी,माली=मालिन,बालक=बालिका,कवि=कवयित्री,विद्वान=विदुषी,देवर=देवरानी,ऊँट=ऊँटनी,पिता=माता,भाई=बहन,पति=पत्नी,बैल=गाय,शिक्षक=शिक्षिका,गायक=गायिका,सुनार=सुनारिन,हाथी=हथिनी'],
+        मुहावरा: ['"%" मुहावरे का अर्थ?', 'नौ दो ग्यारह होना=भाग जाना,अंगूठा दिखाना=साफ़ मना करना,ईद का चाँद होना=बहुत दिनों बाद दिखना,कमर कसना=तैयार होना,पानी-पानी होना=बहुत लज्जित होना,आग बबूला होना=बहुत क्रोधित होना,घी के दीये जलाना=खुशियाँ मनाना,दाँत खट्टे करना=बुरी तरह हराना,हाथ मलना=पछताना,कान भरना=चुगली करना,फूला न समाना=बहुत प्रसन्न होना,अक्ल पर पत्थर पड़ना=बुद्धि से काम न लेना,श्रीगणेश करना=आरंभ करना,आँखें खुलना=सच्चाई समझ में आना,टाँग अड़ाना=बाधा डालना,पीठ थपथपाना=शाबाशी देना,हवा से बातें करना=बहुत तेज़ दौड़ना,खून-पसीना एक करना=कड़ी मेहनत करना']
+      },
+      hard: {
+        संधि: ['"%" का सही संधि-विच्छेद?', 'हिमालय=हिम + आलय,सूर्योदय=सूर्य + उदय,महेश=महा + ईश,सदैव=सदा + एव,इत्यादि=इति + आदि,स्वागत=सु + आगत,पुस्तकालय=पुस्तक + आलय,देवेंद्र=देव + इंद्र,परोपकार=पर + उपकार,रवींद्र=रवि + इंद्र,गणेश=गण + ईश,महर्षि=महा + ऋषि,नयन=ने + अन,पावक=पौ + अक,जगन्नाथ=जगत् + नाथ,विद्यार्थी=विद्या + अर्थी,रामायण=राम + अयन,सज्जन=सत् + जन,उल्लास=उत् + लास,निर्धन=निः + धन,मनोहर=मनः + हर,दिनेश=दिन + ईश,राजेंद्र=राज + इंद्र,सूक्ति=सु + उक्ति,प्रत्येक=प्रति + एक,भानूदय=भानु + उदय,वार्षिकोत्सव=वार्षिक + उत्सव,नमस्ते=नमः + ते,दिगंबर=दिक् + अंबर,लोकोक्ति=लोक + उक्ति'],
+        एकशब्द: ['"%" के लिए एक शब्द?', 'जिसका कोई शत्रु न हो=अजातशत्रु,जो कभी न मरे=अमर,जो सब कुछ जानता हो=सर्वज्ञ,जिसके माता-पिता न हों=अनाथ,जो ईश्वर को मानता हो=आस्तिक,जो ईश्वर को न मानता हो=नास्तिक,कम बोलने वाला=मितभाषी,जिसकी कोई सीमा न हो=असीम,जो पढ़ा-लिखा न हो=निरक्षर,दूर की सोचने वाला=दूरदर्शी,किए हुए उपकार को मानने वाला=कृतज्ञ,जिसे जीता न जा सके=अजेय,जो पहले कभी न हुआ हो=अभूतपूर्व,मांस खाने वाला=मांसाहारी,सप्ताह में एक बार होने वाला=साप्ताहिक,आकाश में उड़ने वाला=नभचर,जल में रहने वाला=जलचर,जो शाक-सब्ज़ी खाता हो=शाकाहारी,महीने में एक बार होने वाला=मासिक,वर्ष में एक बार होने वाला=वार्षिक,जो सब जगह व्याप्त हो=सर्वव्यापी,जिसका आकार न हो=निराकार,जो बहुत बोलता हो=वाचाल,जो कम खर्च करता हो=मितव्ययी,जो क्षमा के योग्य हो=क्षम्य']
+      }
+    }
+  };
+  words.english.expert = {
+    oneword: ['Give one word for "%".', 'a person who writes books=author,a person who cannot read or write=illiterate,a place where books are kept=library,one who looks at the bright side=optimist,one who looks at the dark side=pessimist,a speech given without preparation=extempore,that which cannot be read=illegible,that which cannot be seen=invisible,a government by the people=democracy,one who eats only plants=herbivore,one who eats both plants and flesh=omnivore,a person who loves books=bibliophile,a place for keeping bees=apiary,one who knows many languages=polyglot,the study of stars and planets=astronomy,the study of living things=biology,a life history written by oneself=autobiography,a life history written by another=biography,one who walks on foot=pedestrian,that which cannot be avoided=inevitable,a person who helps others generously=philanthropist,one who is present everywhere=omnipresent'],
+    author: ['Who wrote "%"?', 'Hamlet=William Shakespeare,Pride and Prejudice=Jane Austen,Oliver Twist=Charles Dickens,The Jungle Book=Rudyard Kipling,Gitanjali=Rabindranath Tagore,Malgudi Days=R. K. Narayan,Animal Farm=George Orwell,The Old Man and the Sea=Ernest Hemingway,Paradise Lost=John Milton,Treasure Island=Robert Louis Stevenson,Frankenstein=Mary Shelley,Jane Eyre=Charlotte Brontë,Wuthering Heights=Emily Brontë,The Discovery of India=Jawaharlal Nehru,Wings of Fire=A. P. J. Abdul Kalam,The Time Machine=H. G. Wells']
+  };
+  words.hindi.expert = {
+    समास: ['"%" में कौन-सा समास है?', 'राजपुत्र=तत्पुरुष,माता-पिता=द्वंद्व,चौराहा=द्विगु,पीतांबर=बहुव्रीहि,यथाशक्ति=अव्ययीभाव,नीलकमल=कर्मधारय,दाल-रोटी=द्वंद्व,नवरत्न=द्विगु,सप्ताह=द्विगु,प्रतिदिन=अव्ययीभाव,आजन्म=अव्ययीभाव,महापुरुष=कर्मधारय,दशानन=बहुव्रीहि,लंबोदर=बहुव्रीहि,रसोईघर=तत्पुरुष,देशभक्ति=तत्पुरुष,भाई-बहन=द्वंद्व,गंगाजल=तत्पुरुष,भरपेट=अव्ययीभाव,चंद्रमुख=कर्मधारय,त्रिलोक=द्विगु'],
+    रस: ['"%" किस रस का स्थायी भाव है?', 'रति=शृंगार,हास=हास्य,शोक=करुण,क्रोध=रौद्र,उत्साह=वीर,भय=भयानक,जुगुप्सा=वीभत्स,विस्मय=अद्भुत,निर्वेद=शांत,वत्सलता=वात्सल्य'],
+    रचना: ['"%" के रचयिता कौन हैं?', 'गोदान=प्रेमचंद,कामायनी=जयशंकर प्रसाद,रामचरितमानस=तुलसीदास,सूरसागर=सूरदास,मधुशाला=हरिवंश राय बच्चन,साकेत=मैथिलीशरण गुप्त,रश्मिरथी=रामधारी सिंह दिनकर,यामा=महादेवी वर्मा,बीजक=कबीर,पद्मावत=मलिक मुहम्मद जायसी,चिदंबरा=सुमित्रानंदन पंत,अंधा युग=धर्मवीर भारती,मैला आँचल=फणीश्वरनाथ रेणु']
+  };
+  const taken = new Set(list.map(q => q.text));
+  list.forEach(q => { q.topic = q.subject + '-basics'; });
+  for (const subject in words) for (const level in words[subject])
+    for (const topic in words[subject][level]) {
+      const [template, data] = words[subject][level][topic];
+      const pairs = data.split(',').map(p => p.split('='));
+      pairs.forEach(([word, answer], i) => {
+        const text = template.replace('%', word);
+        if (taken.has(text)) return;
+        taken.add(text);
+        const rest = [...new Set(pairs.map(p => p[1]))].filter(x => x !== answer);
+        const others = [0, 1, 2].map(k => rest[(i + k * Math.floor(rest.length / 3)) % rest.length]);
+        list.push({ id: subject + ':' + topic + ':' + word, subject, level, topic, text, answer,
+          options: [answer, ...others], explain: word + ' → ' + answer });
+      });
+    }
+
+  // DIFFICULTY TIERS for English and Hindi: 1 = easiest, 7 = hardest.
+  // Classes 2-3 use tiers 1-3, 4-5 use 2-4, 6-8 use 3-5, 9-10 use 4-6, 11-12 use 5-7.
+  const TIERS = { opposite: 1, plural: 2, past: 3, विलोम: 1, बहुवचन: 2, स्त्रीलिंग: 2, पर्याय: 3, मुहावरा: 4, idiom: 6, एकशब्द: 5, संधि: 6 };
+  list.forEach(q => {
+    if (q.subject === 'math') return;
+    const basic = q.topic === q.subject + '-basics';
+    if (basic) q.tier = { easy: 2, medium: 4, hard: 5 }[q.level];
+    else if (q.level === 'expert') q.tier = 7;
+    else if (q.topic === 'synonym') q.tier = q.level === 'medium' ? 4 : 5;
+    else q.tier = TIERS[q.topic];
+  });
+
+  // MATH: new numbers every time. Edit MATH below to change what each class gets.
+  const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const make = (text, answer, explain) => ({ text, answer: String(answer), explain });
+  const add = (lo, hi) => () => { const a = r(lo, hi), b = r(lo, hi); return make(`What is ${a} + ${b}?`, a + b, `${a} + ${b} = ${a + b}.`); };
+  const sub = (lo, hi) => () => { const b = r(lo, hi), a = b + r(lo, hi); return make(`What is ${a} − ${b}?`, a - b, `${a} − ${b} = ${a - b}.`); };
+  const mul = (a1, a2, b1, b2) => () => { const a = r(a1, a2), b = r(b1, b2); return make(`What is ${a} × ${b}?`, a * b, `${a} × ${b} = ${a * b}.`); };
+  const div = (d1, d2, q1, q2) => () => { const b = r(d1, d2), a = r(q1, q2); return make(`What is ${a * b} ÷ ${b}?`, a, `${b} × ${a} = ${a * b}.`); };
+  const missing = hi => () => { const a = r(5, hi), x = r(3, hi); return make(`Fill the blank: ${a} + ___ = ${a + x}`, x, `${a + x} − ${a} = ${x}.`); };
+  const twoStep = max => () => { const a = r(3, max), b = r(3, 12), c = r(5, 90); return make(`What is ${a} × ${b} + ${c}?`, a * b + c, `${a} × ${b} = ${a * b}, then add ${c}.`); };
+  const perimeter = () => { const a = r(5, 60), b = r(3, 40); return make(`Perimeter of a rectangle ${a} cm by ${b} cm (in cm)?`, 2 * (a + b), `2 × (${a} + ${b}).`); };
+  const area = () => { const a = r(5, 40), b = r(3, 30); return make(`Area of a rectangle ${a} cm by ${b} cm (in cm²)?`, a * b, `${a} × ${b}.`); };
+  const average = () => { const m = r(10, 80), d = r(1, 9), e = r(1, 9); return make(`Average of ${m - d}, ${m + e} and ${m + d - e}?`, m, `Total ${3 * m} ÷ 3.`); };
+  const percent = () => { const p = r(1, 19) * 5, n = r(2, 40) * 20; return make(`What is ${p}% of ${n}?`, p * n / 100, `${n} × ${p} ÷ 100.`); };
+  const fraction = () => { const d = r(2, 9), n = r(1, d - 1), k = r(3, 30); return make(`What is ${n}/${d} of ${d * k}?`, n * k, `${d * k} ÷ ${d} × ${n}.`); };
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const hcf = () => { const g = r(2, 15), a = r(2, 9), b = a + 1; return make(`HCF of ${g * a} and ${g * b}?`, g, `${g} is the largest number dividing both.`); };
+  const lcm = () => { const a = r(4, 30), b = r(4, 30), v = a * b / gcd(a, b); return make(`LCM of ${a} and ${b}?`, v, `${v} is the smallest common multiple.`); };
+  const ratio = () => { const a = r(1, 7), b = r(1, 7), k = r(3, 30); return make(`Share ₹${(a + b) * k} in the ratio ${a}:${b}. First share (₹)?`, a * k, `${a}/${a + b} of ${(a + b) * k}.`); };
+  const n = v => (v < 0 ? `(−${-v})` : String(v));
+  const s = v => String(v).replace('-', '−');
+  const integers = () => { const a = -r(2, 60), b = r(2, 60); return make(`What is ${n(a)} + ${b}?`, a + b, `The answer is ${s(a + b)}.`); };
+  const intMul = () => { const a = -r(2, 20), b = r(2, 15) * (r(0, 1) ? 1 : -1); return make(`What is ${n(a)} × ${n(b)}?`, a * b, 'Same signs give +, different signs give −.'); };
+  const equation = () => { const x = r(2, 25), a = r(2, 9), b = r(1, 40); return make(`Solve: ${a}x + ${b} = ${a * x + b}. x = ?`, x, `${a}x = ${a * x}.`); };
+  const bothSides = () => { const x = r(2, 20), c = r(2, 6), a = c + r(1, 6), b = r(1, 30); return make(`Solve: ${a}x + ${b} = ${c}x + ${(a - c) * x + b}. x = ?`, x, `${a - c}x = ${(a - c) * x}.`); };
+  const angle = () => { const a = r(20, 90), b = r(20, 80); return make(`Two angles of a triangle are ${a}° and ${b}°. Third angle (in degrees)?`, 180 - a - b, 'The three angles add to 180°.'); };
+  const interest = () => { const p = r(2, 50) * 500, rate = r(3, 12), t = r(2, 6); return make(`Simple interest on ₹${p} at ${rate}% a year for ${t} years (₹)?`, p * rate * t / 100, `SI = ${p} × ${rate} × ${t} ÷ 100.`); };
+  const square = () => { const a = r(11, 99); return make(`What is ${a}²?`, a * a, `${a} × ${a}.`); };
+  const cubeRoot = () => { const a = r(3, 30); return make(`Cube root of ${a ** 3}?`, a, `${a}³ = ${a ** 3}.`); };
+  const profit = () => { const cp = r(2, 40) * 100, p = r(1, 12) * 5; return make(`Cost price ₹${cp}, selling price ₹${cp + cp * p / 100}. Profit %?`, p, `Profit ÷ cost × 100.`); };
+  const compound = () => { const p = r(1, 300) * 100, rate = [10, 20][r(0, 1)], ci = p * ((100 + rate) ** 2 - 10000) / 10000; return make(`Compound interest on ₹${p} at ${rate}% for 2 years (₹)?`, ci, `Amount = ${p} × (1 + ${rate}/100)².`); };
+  const pythagoras = () => { const [a, b, c] = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]][r(0, 3)], k = r(1, 9); return make(`Hypotenuse of a right triangle with sides ${a * k} and ${b * k}?`, c * k, `√(${a * k}² + ${b * k}²).`); };
+  const powers = () => { const a = r(2, 9), m = r(2, 9), k = r(2, 9); return make(`${a}^${m} × ${a}^${k} = ${a}^x. x = ?`, m + k, 'Add the powers.'); };
+  const polynomial = () => { const a = r(2, 6), b = r(1, 12), c = r(1, 20), x = r(2, 9); return make(`p(x) = ${a}x² + ${b}x + ${c}. Find p(${x}).`, a * x * x + b * x + c, `Put x = ${x}.`); };
+  const volume = () => { const a = r(3, 20), b = r(3, 15), c = r(2, 12); return make(`Volume of a cuboid ${a} × ${b} × ${c} cm (in cm³)?`, a * b * c, 'Length × breadth × height.'); };
+  const cylinder = () => { const k = r(1, 4), h = r(2, 20), rad = 7 * k; return make(`Volume of a cylinder, radius ${rad} cm, height ${h} cm (π = 22/7)?`, 154 * k * k * h, 'V = πr²h.'); };
+  const distance = () => { const [a, b, c] = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]][r(0, 3)], x = r(0, 15), y = r(0, 15); return make(`Distance between (${x}, ${y}) and (${x + a}, ${y + b})?`, c, '√((x₂−x₁)² + (y₂−y₁)²).'); };
+  const apTerm = () => { const a = r(1, 20), d = r(2, 9), k = r(8, 30); return make(`AP: ${a}, ${a + d}, ${a + 2 * d}, … Find term number ${k}.`, a + (k - 1) * d, 'aₙ = a + (n−1)d.'); };
+  const apSum = () => { const a = r(1, 12), d = r(1, 8), k = r(5, 20) * 2; return make(`Sum of the first ${k} terms of an AP with a = ${a}, d = ${d}?`, k / 2 * (2 * a + (k - 1) * d), 'S = n/2 [2a + (n−1)d].'); };
+  const quadratic = () => { const a = r(1, 12), b = a + r(1, 12); return make(`Solve x² − ${a + b}x + ${a * b} = 0. Larger root?`, b, `(x − ${a})(x − ${b}) = 0.`); };
+  const choose2 = () => { const k = r(5, 60); return make(`Find ${k}C2.`, k * (k - 1) / 2, `${k} × ${k - 1} ÷ 2.`); };
+  const choose3 = () => { const k = r(5, 30); return make(`Find ${k}C3.`, k * (k - 1) * (k - 2) / 6, 'nC3 = n(n−1)(n−2)/6.'); };
+  const permute = () => { const k = r(5, 90); return make(`Find ${k}P2.`, k * (k - 1), `${k} × ${k - 1}.`); };
+  const gp = () => { const a = r(1, 9), q = r(2, 5), k = r(4, 8); return make(`GP with first term ${a} and ratio ${q}. Find term number ${k}.`, a * q ** (k - 1), 'aₙ = a·rⁿ⁻¹.'); };
+  const slope = () => { const m = r(2, 12), x = r(0, 9), y = r(0, 9), d = r(1, 6); return make(`Slope of the line through (${x}, ${y}) and (${x + d}, ${y + m * d})?`, m, '(y₂−y₁)/(x₂−x₁).'); };
+  const limit = () => { const a = r(2, 300); return make(`Limit of (x² − ${a * a})/(x − ${a}) as x → ${a}?`, 2 * a, `It simplifies to x + ${a}.`); };
+  const derivative = () => { const a = r(2, 9), b = r(1, 12), x = r(1, 9); return make(`f(x) = ${a}x² + ${b}x. Find f′(${x}).`, 2 * a * x + b, `f′(x) = ${2 * a}x + ${b}.`); };
+  const integral = () => { const k = r(1, 12), b = r(2, 9); return make(`∫ ${3 * k}x² dx from 0 to ${b} = ?`, k * b ** 3, `${k}x³ from 0 to ${b}.`); };
+  const linearIntegral = () => { const a = r(1, 9), c = r(1, 12), b = r(2, 10); return make(`∫ (${2 * a}x + ${c}) dx from 0 to ${b} = ?`, a * b * b + c * b, `${a}x² + ${c}x from 0 to ${b}.`); };
+  const determinant = () => { const a = r(2, 12), b = r(1, 9), c = r(1, 9), d = r(2, 12); return make(`Determinant of the 2×2 matrix [${a}, ${b}; ${c}, ${d}]?`, a * d - b * c, 'ad − bc.'); };
+  const dot = () => { const [a, b, c, d, e, f] = Array.from({ length: 6 }, () => r(1, 9)); return make(`Dot product of (${a}, ${b}, ${c}) and (${d}, ${e}, ${f})?`, a * d + b * e + c * f, 'Multiply matching parts and add.'); };
+
+  // MATH[class] = { easy, medium, hard }
+  const MATH = {
+    2: { easy: { add: add(2, 30), subtract: sub(2, 30) }, medium: { add2: add(20, 90), subtract2: sub(15, 90) }, hard: { tables: mul(2, 5, 2, 10), missing: missing(60) } },
+    3: { easy: { add3: add(100, 499), subtract3: sub(100, 450) }, medium: { tables: mul(3, 12, 3, 10), divide: div(2, 10, 2, 12) }, hard: { twoStep: twoStep(12), missing: missing(400) } },
+    4: { easy: { multiply: mul(11, 60, 3, 9), divide: div(3, 9, 11, 60) }, medium: { multiply2: mul(12, 50, 11, 30), perimeter }, hard: { area, twoStep: twoStep(40) } },
+    5: { easy: { divide2: div(11, 25, 5, 40), average }, medium: { fraction, percent }, hard: { hcf, lcm } },
+    6: { easy: { integers, average }, medium: { hcf, lcm, ratio }, hard: { percent, equation } },
+    7: { easy: { intMul, integers }, medium: { equation, percent }, hard: { interest, angle } },
+    8: { easy: { square, cubeRoot, intMul }, medium: { bothSides, profit }, hard: { compound, pythagoras } },
+    9: { easy: { powers, square }, medium: { polynomial, distance }, hard: { volume, cylinder } },
+    10: { easy: { apTerm, distance }, medium: { quadratic, apTerm }, hard: { apSum, cylinder } },
+    11: { easy: { choose2, slope }, medium: { permute, gp }, hard: { limit, choose3 } },
+    12: { easy: { derivative, determinant }, medium: { integral, dot }, hard: { linearIntegral, determinant, dot } }
+  };
+  globalThis.MATH_MAKERS = MATH;
+  globalThis.QUESTIONS = list;
+})();
+
+</script>
+<script>
+// BACKEND LOGIC. The Node server and the phone demo both run this same file.
+(function () {
+  const SUBJECTS = [
+    { id: 'math', name: 'Math', icon: '➗' },
+    { id: 'english', name: 'English', icon: '🔤' },
+    { id: 'hindi', name: 'Hindi', icon: 'अ' }
+  ];
+  const LEVELS = ['easy', 'medium', 'hard'];
+  const clean = v => String(v ?? '').replace(/−/g, '-').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const fail = (message, status = 400) => { throw Object.assign(new Error(message), { status }); };
+
+  globalThis.createBackend = function (store) {
+    // store = { load(): object|null, save(object) }
+    // No accounts: each browser gets its own progress, linked to a random id
+    const db = { profiles: (store.load() || {}).profiles || {} };
+    const questions = globalThis.QUESTIONS;
+    const byId = Object.fromEntries(questions.map(q => [q.id, q]));
+    const save = () => store.save(db);
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    function profile(id) {
+      if (!/^[a-z0-9-]{8,64}$/.test(id)) fail('Please reload the page.');
+      if (!has(db.profiles, id)) db.profiles[id] = { attempts: [], quiz: null };
+      const u = db.profiles[id];
+      u.attempts = u.attempts || [];
+      // Every question ever shown, so it is never shown again
+      u.seen = u.seen || u.attempts.map(a => (a.q || byId[a.qid] || {}).text).filter(Boolean);
+      u.points = u.points || 0;
+      u.streak = u.streak || 0;
+      u.best = u.best || 0;
+      return u;
+    }
+    const POINTS = { easy: 10, medium: 20, hard: 30 };
+    const info = a => a.q || byId[a.qid];
+
+    const tierFor = (klass, level) => (klass <= 3 ? 0 : klass <= 5 ? 1 : klass <= 8 ? 2 : klass <= 10 ? 3 : 4) + LEVELS.indexOf(level) + 1;
+    const checkClass = klass => { if (!Number.isInteger(klass) || klass < 2 || klass > 12) fail('Please choose your class.'); };
+
+    // Picks up to n questions of this class that the user has never seen
+    function pick(klass, seen, subject, level, n, topics) {
+      const levels = level ? [level] : LEVELS;
+      const fits = s => subject === 'mixed' || subject === s || (subject === 'words' && s !== 'math');
+      let pool = shuffle(questions.filter(q => q.subject !== 'math' && fits(q.subject) && !seen.has(q.text) &&
+        levels.some(l => q.tier === tierFor(klass, l)) && (!topics || topics.has(q.topic))))
+        .map(q => ({ ...q, level: level || levels.find(l => q.tier === tierFor(klass, l)) }));
+      const makers = fits('math') ? levels.flatMap(l => Object.entries(globalThis.MATH_MAKERS[klass][l])
+        .filter(([topic]) => !topics || topics.has(topic)).map(([topic, maker]) => ({ topic, maker, level: l }))) : [];
+      if (makers.length) {
+        const made = [], used = new Set(seen);
+        for (let tries = 0; made.length < n && tries < 600; tries++) {
+          const { topic, maker, level: lv } = makers[tries % makers.length];
+          const m = maker();
+          if (used.has(m.text)) continue;
+          used.add(m.text);
+          made.push({ ...m, id: 'math:' + topic + ':' + Math.random().toString(36).slice(2), subject: 'math', level: lv, topic, options: null });
+        }
+        pool = subject === 'math' ? shuffle(made) : shuffle([...pool, ...made]);
+      }
+      return pool.slice(0, n);
+    }
+
+    // Never sends the correct answer to the front end
+    function view(quiz, user) {
+      if (quiz.index >= quiz.list.length) return null;
+      const q = quiz.list[quiz.index];
+      if (!user.seen.includes(q.text)) user.seen.push(q.text);
+      return { id: q.id, subject: q.subject, level: q.level, text: q.text,
+        options: q.options && shuffle([...q.options]), number: quiz.index + 1, total: quiz.list.length, seconds: quiz.seconds };
+    }
+
+    const routes = {
+      dashboard({ klass }, token) {
+        checkClass(klass);
+        const user = profile(token);
+        const right = user.attempts.filter(a => a.correct).length;
+        const seen = new Set(user.seen);
+        return {
+          points: user.points, streak: user.streak, best: user.best, solved: right,
+          accuracy: user.attempts.length ? Math.round(100 * right / user.attempts.length) : 0,
+          rank: Math.floor(user.points / 200) + 1, toNext: 200 - user.points % 200,
+          subjects: SUBJECTS.map(s => ({ ...s, levels: LEVELS.map(level => ({ level,
+            left: s.id === 'math' ? null : questions.filter(q => q.subject === s.id && q.tier === tierFor(klass, level) && !seen.has(q.text)).length
+          })) }))
+        };
+      },
+      start({ subject, level, timed, klass }, token) {
+        checkClass(klass);
+        const user = profile(token);
+        const seen = new Set(user.seen);
+        let list;
+        if (level === 'review') {
+          // New questions on the topics where the user made mistakes
+          const topics = new Set(user.attempts.filter(a => !a.correct && info(a)).map(a => info(a).topic));
+          if (!topics.size) fail('No mistakes yet. Well done!');
+          list = pick(klass, seen, 'mixed', null, 20, topics);
+        } else if (level === 'ladder') {
+          list = LEVELS.flatMap((l, i) => pick(klass, seen, subject, l, [7, 7, 6][i]));
+        } else {
+          list = pick(klass, seen, subject, level, 20);
+        }
+        if (!list.length) fail('You have finished all the new questions here! Try another subject or level.');
+        user.quiz = { list, index: 0, score: 0, earned: 0, seconds: timed ? 20 : 0 };
+        const question = view(user.quiz, user);
+        save();
+        return { question };
+      },
+      answer({ id, answer, timeout }, token) {
+        const user = profile(token);
+        const quiz = user.quiz;
+        const q = quiz && quiz.list && quiz.list[quiz.index];
+        if (!q || q.id !== id) fail('This question was already answered. Go home and start again.', 409);
+        if (!clean(answer) && !(timeout && quiz.seconds)) fail('Type or choose an answer first.');
+        const correct = clean(answer) === clean(q.answer);
+        let gained = 0;
+        if (correct) {
+          quiz.score++;
+          user.streak++;
+          user.best = Math.max(user.best, user.streak);
+          gained = POINTS[q.level] + (user.streak % 5 === 0 ? 25 : 0); // bonus every 5 in a row
+          user.points += gained;
+          quiz.earned += gained;
+        } else user.streak = 0;
+        user.attempts.push({ correct, given: String(answer || 'Time up').slice(0, 200), at: Date.now(),
+          q: { subject: q.subject, level: q.level, topic: q.topic, text: q.text, answer: q.answer, explain: q.explain } });
+        quiz.index++;
+        const next = view(quiz, user);
+        save();
+        return { correct, rightAnswer: q.answer, explain: q.explain, gained, streak: user.streak,
+          score: quiz.score, total: quiz.list.length, earned: quiz.earned, next };
+      },
+      mistakes(_, token) {
+        const user = profile(token);
+        return { items: user.attempts.filter(a => !a.correct && info(a)).slice(-30).reverse().map(a => {
+          const q = info(a);
+          return { subject: q.subject, level: q.level, text: q.text, given: a.given, rightAnswer: q.answer, explain: q.explain };
+        }) };
+      }
+    };
+
+    return async function handle(route, body = {}, token = '') {
+      try {
+        if (!has(routes, route)) fail('Not found', 404);
+        return { status: 200, data: await routes[route](body || {}, token) };
+      } catch (e) {
+        if (!e.status) console.error(e);
+        return { status: e.status || 500, data: { error: e.status ? e.message : 'Something went wrong.' } };
+      }
+    };
+  };
+})();
+
+</script>
+<script>
+
+let saved = null;
+globalThis.LOCAL_BACKEND = createBackend({
+  load: () => { try { return JSON.parse(localStorage.getItem('ps-db')); } catch { return saved; } },
+  save: db => { saved = db; try { localStorage.setItem('ps-db', JSON.stringify(db)); } catch {} }
+});
+</script>
+<script>
+// FRONT END
+(function () {
+  const root = document.getElementById('app');
+  // A random id keeps this browser's progress separate. The user never sees it.
+  let id = '';
+  try { id = localStorage.getItem('ps-id') || ''; } catch {}
+  if (!id) {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem('ps-id', id); } catch {}
+  }
+
+  let klass = 0; // the class chosen on the first screen
+  let lastClass = 0;
+  try { lastClass = Number(localStorage.getItem('ps-class')) || 0; } catch {}
+
+  // Phone demo calls the backend directly; with server.js it goes over HTTP.
+  async function api(route, body) {
+    if (route === 'dashboard' || route === 'start') body = { ...body, klass };
+    let out;
+    if (globalThis.LOCAL_BACKEND) out = await globalThis.LOCAL_BACKEND(route, body, id);
+    else {
+      const res = await fetch('/api/' + route, { method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + id },
+        body: JSON.stringify(body || {}) }).catch(() => { throw new Error('Cannot reach the server.'); });
+      out = { status: res.status, data: await res.json() };
+    }
+    if (out.status !== 200) throw new Error(out.data.error);
+    return out.data;
+  }
+
+  // Builds elements with textContent, so user input is never run as HTML
+  function el(tag, props, ...kids) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...kids.flat().filter(k => k !== null && k !== false && k !== undefined));
+    return node;
+  }
+  const button = (text, onclick, className = '') => el('button', { type: 'button', textContent: text, onclick, className });
+  const show = (...kids) => { root.replaceChildren(...kids.flat().filter(Boolean)); window.scrollTo(0, 0); };
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+
+  // TIMER SOUND: made by the browser, so no audio files are needed
+  let audio = null;
+  let soundOn = true;
+  try { soundOn = localStorage.getItem('ps-sound') !== 'off'; } catch {}
+  function unlockSound() { // browsers only allow sound after a tap
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume().catch(() => {});
+    } catch {}
+  }
+  function beep(pitch, volume, length = 0.07, delay = 0) {
+    if (!soundOn || !audio) return;
+    const at = audio.currentTime + delay;
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.type = 'square';
+    tone.frequency.value = pitch;
+    gain.gain.setValueAtTime(volume, at);
+    gain.gain.exponentialRampToValueAtTime(0.001, at + length);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(at);
+    tone.stop(at + length);
+  }
+  function tickSound(left) {
+    if (left > 5) beep(left % 2 ? 700 : 900, 0.08);   // normal tick-tock
+    else if (left > 0) { beep(1200, 0.22, 0.12); beep(1200, 0.22, 0.12, 0.2); } // last 5: louder, double
+    else beep(220, 0.25, 0.6);                        // time up
+  }
+
+  function party() {
+    const box = el('div', { className: 'confetti', ariaHidden: 'true' });
+    for (let i = 0; i < 24; i++) {
+      const bit = el('span', { textContent: ['🎉', '⭐', '✨', '🎈'][i % 4] });
+      bit.style.left = Math.random() * 95 + '%';
+      bit.style.animationDelay = Math.random() * 0.4 + 's';
+      box.append(bit);
+    }
+    document.body.append(box);
+    setTimeout(() => box.remove(), 2200);
+  }
+
+  // FIRST PAGE: choose your class
+  function chooseClass() {
+    const pick = c => {
+      klass = lastClass = c;
+      try { localStorage.setItem('ps-class', c); } catch {}
+      home().catch(e => show(el('p', { className: 'error', textContent: e.message })));
+    };
+    show(
+      el('div', { className: 'hero center' },
+        el('h1', { className: 'brand' }, el('img', { src: document.getElementById('logo').href, alt: '' }), 'Problem Solver'),
+        el('p', { textContent: 'आप किस कक्षा में हैं? · Which class are you in?' })),
+      el('div', { className: 'classes' }, Array.from({ length: 11 }, (_, i) => i + 2).map(c => {
+        const b = button('Class ' + c, () => pick(c), c === lastClass ? 'last' : '');
+        b.append(el('small', { textContent: 'कक्षा ' + c }));
+        return b;
+      })));
+  }
+
+  async function home() {
+    const d = await api('dashboard');
+    const error = el('p', { className: 'error', role: 'alert' });
+    const start = async (subject, level, timed) => {
+      if (timed) unlockSound();
+      try { ask((await api('start', { subject, level, timed })).question); }
+      catch (e) { error.textContent = e.message; error.scrollIntoView({ block: 'center' }); }
+    };
+    const stat = (value, label) => el('div', {}, el('b', { textContent: value }), el('span', { textContent: label }));
+    show(
+      el('div', { className: 'hero' },
+        el('h1', { className: 'brand' }, el('img', { src: document.getElementById('logo').href, alt: '' }), 'Problem Solver'),
+        button(`🎓 Class ${klass} · change`, chooseClass, 'classchip'),
+        el('p', { textContent: `Rank ${d.rank} · ${d.toNext} points to the next rank` }),
+        el('progress', { max: 200, value: 200 - d.toNext, ariaLabel: 'Progress to next rank' }),
+        el('div', { className: 'stats' }, stat('⭐ ' + d.points, 'Points'), stat('🔥 ' + d.streak, 'Streak'),
+          stat('🏆 ' + d.best, 'Best'), stat('🎯 ' + d.accuracy + '%', 'Accuracy'))),
+      el('div', { className: 'card game' }, el('h2', { textContent: '🎈 गुब्बारा फोड़ो · Balloon Pop' }),
+        el('p', { className: 'muted', textContent: 'सही जवाब वाला गुब्बारा फोड़ो! आपके पास 3 ❤️ हैं।' }),
+        el('div', { className: 'row' }, button('English', () => balloons('english')), button('हिंदी', () => balloons('hindi'))),
+        button('▶ Play both: हिंदी + English', () => balloons('words'), 'primary wide')),
+      error,
+      d.subjects.map(s => el('div', { className: 'card subject ' + s.id },
+        el('h2', { textContent: s.icon + '  ' + s.name }),
+        el('div', { className: 'row levels' }, s.levels.map(l => {
+          const b = button(l.level, () => start(s.id, l.level), l.level);
+          b.append(el('small', { textContent: l.left === null ? 'always new' : l.left + ' new' }));
+          return b;
+        })),
+        button('Easy → Hard challenge', () => start(s.id, 'ladder'), 'primary wide'))),
+      el('div', { className: 'card' }, el('h2', { textContent: '🎲 More fun' }),
+        button('Surprise mix: all subjects', () => start('mixed', 'ladder'), 'primary wide'),
+        button('New questions on my weak topics', () => start('mixed', 'review'), 'wide'),
+        button('See my mistakes and answers', mistakes, 'wide')),
+      el('div', { className: 'card test' }, el('h2', { textContent: '⏱️ Timed Test' }),
+        el('p', { className: 'muted', textContent: '20 questions, easy to hard. 20 seconds for each.' }),
+        d.subjects.map(s => button(s.icon + '  ' + s.name + ' test', () => start(s.id, 'ladder', true), 'wide')),
+        button('🎲 Mixed test', () => start('mixed', 'ladder', true), 'primary wide'))
+    );
+  }
+
+  // GAME: pop the balloon that has the right answer
+  async function balloons(subject) {
+    unlockSound();
+    let lives = 3, popped = 0;
+    let first;
+    try { first = (await api('start', { subject, level: 'ladder' })).question; }
+    catch (e) { return show(el('div', { className: 'card' }, el('p', { textContent: e.message }), button('Home', home, 'primary'))); }
+
+    const end = r => {
+      show(el('div', { className: 'card finish' }, el('p', { className: 'stars', textContent: lives ? '🏆' : '💪' }),
+        el('h1', { textContent: lives ? 'शाबाश! You did it!' : 'Game over' }),
+        el('p', { textContent: `🎈 ${popped} balloons popped · +${r.earned} points` }),
+        button('Play again', () => balloons(subject), 'primary'), button('Home', home, 'wide'),
+        button('See my mistakes', mistakes, 'wide')));
+      if (lives) party();
+    };
+
+    const round = q => {
+      const feedback = el('div', { ariaLive: 'polite' });
+      const error = el('p', { className: 'error', role: 'alert' });
+      let busy = false;
+      const all = q.options.map((text, i) => {
+        const b = button(text, async () => {
+          if (busy) return;
+          busy = true;
+          try {
+            const r = await api('answer', { id: q.id, answer: text });
+            all.forEach(o => {
+              o.disabled = true;
+              if (o.textContent === r.rightAnswer) o.classList.add('right');
+            });
+            if (r.correct) {
+              popped++;
+              b.classList.add('pop');
+              beep(900, 0.15, 0.08); beep(1400, 0.15, 0.12, 0.08);
+              party();
+            } else {
+              lives--;
+              b.classList.add('wrong');
+              beep(200, 0.2, 0.35);
+            }
+            const over = !r.next || !lives;
+            feedback.append(el('div', { className: 'result ' + (r.correct ? 'right' : 'wrong') },
+              el('p', {}, el('b', { textContent: r.correct ? `🎉 बहुत बढ़िया! +${r.gained}` : 'अरे! सही जवाब है: ' + r.rightAnswer })),
+              el('span', { textContent: r.explain })),
+              button(over ? 'See result' : 'Next 🎈', () => over ? end(r) : round(r.next), 'primary'));
+            feedback.scrollIntoView({ block: 'nearest' });
+          } catch (e) { error.textContent = e.message; busy = false; }
+        }, 'balloon b' + i);
+        return b;
+      });
+      show(
+        el('div', { className: 'top' }, button('← Home', home, 'link'),
+          el('b', { textContent: '❤️'.repeat(lives) + '🤍'.repeat(3 - lives) }),
+          el('span', { textContent: `🎈 ${popped} · ${q.number}/${q.total}` })),
+        el('div', { className: 'card' }, el('p', { className: 'question', textContent: q.text })),
+        el('div', { className: 'sky' }, all), error, feedback);
+    };
+    round(first);
+  }
+
+  function ask(q) {
+    const error = el('p', { className: 'error', role: 'alert' });
+    const feedback = el('div', { ariaLive: 'polite' });
+    let chosen = '';
+    let options = [];
+    let input = null;
+    if (q.options) {
+      options = q.options.map(text => {
+        const b = button(text, () => {
+          chosen = text;
+          options.forEach(o => o.classList.toggle('picked', o === b));
+        }, 'option');
+        return b;
+      });
+    } else {
+      input = el('input', { type: 'text', autocomplete: 'off', placeholder: 'Type your answer',
+        onkeydown: e => { if (e.key === 'Enter') check.click(); } });
+    }
+    let ticker = 0;
+    const clock = q.seconds ? el('p', { className: 'clock', role: 'timer' }) : null;
+    const check = button('Check answer', async () => { await submitAnswer(false); }, 'primary');
+    async function submitAnswer(timeout) {
+      if (check.disabled) return;
+      error.textContent = '';
+      check.disabled = true;
+      try {
+        const r = await api('answer', { id: q.id, answer: input ? input.value : chosen, timeout });
+        clearInterval(ticker);
+        if (input) input.disabled = true;
+        options.forEach(o => {
+          o.disabled = true;
+          if (o.textContent === r.rightAnswer) o.classList.add('right');
+          else if (o.textContent === chosen) o.classList.add('wrong');
+        });
+        check.remove();
+        if (r.correct) party();
+        feedback.append(
+          el('div', { className: 'result ' + (r.correct ? 'right' : 'wrong') },
+            el('p', {}, el('b', { textContent: r.correct ? `✓ Correct! +${r.gained} points · 🔥 ${r.streak} in a row` : timeout && !chosen && !(input && input.value.trim()) ? '⏰ Time up!' : '✗ Not quite. You can do the next one!' })),
+            !r.correct && el('p', {}, 'Right answer: ', el('b', { textContent: r.rightAnswer })),
+            el('span', { textContent: r.explain })),
+          button(r.next ? 'Next question' : 'See score', () => r.next ? ask(r.next) : finish(r), 'primary'));
+      } catch (e) { error.textContent = e.message; check.disabled = false; }
+    }
+    show(
+      el('div', { className: 'top' }, button('← Home', home, 'link'),
+        el('span', { className: 'muted', textContent: `${cap(q.subject)} · ${cap(q.level)} · ${q.number}/${q.total}` })),
+      el('progress', { max: q.total, value: q.number }),
+      clock,
+      el('div', { className: 'card subject ' + q.subject }, el('p', { className: 'question', textContent: q.text }),
+        options, input, check, error, feedback));
+    if (clock) {
+      const label = () => soundOn ? '🔊 Sound on' : '🔇 Sound off';
+      const toggle = button(label(), () => {
+        soundOn = !soundOn;
+        try { localStorage.setItem('ps-sound', soundOn ? 'on' : 'off'); } catch {}
+        unlockSound();
+        toggle.textContent = label();
+      }, 'link sound');
+      clock.after(toggle);
+      let last = null;
+      const end = Date.now() + q.seconds * 1000;
+      const tick = () => {
+        if (!clock.isConnected) return clearInterval(ticker); // user left this question
+        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        clock.textContent = '⏱️ ' + left + ' seconds';
+        clock.classList.toggle('low', left <= 5);
+        if (left !== last) { last = left; tickSound(left); }
+        if (!left) { clearInterval(ticker); submitAnswer(true); }
+      };
+      ticker = setInterval(tick, 250);
+      tick();
+    }
+  }
+
+  function finish(r) {
+    const stars = r.score === r.total ? 3 : r.score >= r.total * 0.6 ? 2 : r.score ? 1 : 0;
+    show(el('div', { className: 'card finish' }, el('p', { className: 'stars', textContent: '⭐'.repeat(stars) || '💪' }),
+      el('h1', { textContent: `You scored ${r.score} of ${r.total}` }),
+      el('p', { textContent: `+${r.earned} points. ` + (stars === 3 ? 'Brilliant!' : 'Play again for new questions.') }),
+      button('Play again', home, 'primary'), button('See my mistakes', mistakes, 'wide')));
+    if (stars === 3) party();
+  }
+
+  async function mistakes() {
+    const { items } = await api('mistakes');
+    show(el('div', { className: 'top' }, button('← Home', home, 'link')), el('h1', { textContent: 'My mistakes' }),
+      items.length ? items.map(m => el('div', { className: 'card' },
+        el('p', { className: 'muted', textContent: cap(m.subject) + ' · ' + cap(m.level) }),
+        el('p', { className: 'question', textContent: m.text }),
+        el('p', { textContent: 'Your answer: ' + m.given }),
+        el('p', {}, 'Right answer: ', el('b', { textContent: m.rightAnswer })),
+        el('span', { className: 'muted', textContent: m.explain })))
+        : el('p', { textContent: 'No mistakes to show. Well done!' }));
+  }
+
+  chooseClass();
+})();
+
+</script>
+</body>
+</html>
